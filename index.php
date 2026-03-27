@@ -1,17 +1,30 @@
 <?php
 include 'db.php';
 
-$name = $_POST['name'];
-$email = $_POST['email'];
-$course = $_POST['course'];
+// Error show (debugging ke liye)
+error_reporting(E_ALL);
+ini_set('display_errors', 1);
 
-$query = "INSERT INTO students (name, email, course) 
-          VALUES ('$name', '$email', '$course')";
+// Check if data आया है
+if(isset($_POST['name'], $_POST['email'], $_POST['course'])) {
 
-if(mysqli_query($conn, $query)) {
-    echo "success";
+    // Secure input
+    $name = mysqli_real_escape_string($conn, $_POST['name']);
+    $email = mysqli_real_escape_string($conn, $_POST['email']);
+    $course = mysqli_real_escape_string($conn, $_POST['course']);
+
+    // Insert query
+    $query = "INSERT INTO students (name, email, course) 
+              VALUES ('$name', '$email', '$course')";
+
+    if(mysqli_query($conn, $query)) {
+        echo "success";
+    } else {
+        echo "DB Error: " . mysqli_error($conn);
+    }
+
 } else {
-    echo mysqli_error($conn);
+    echo "No Data Received";
 }
 ?>
 <title>Student Registration System</title>
@@ -66,7 +79,7 @@ h1 {
 .features li {
   padding: 10px;
   margin: 8px 0;
-  background: rgb(196 189 189);
+  background: rgba(255,255,255,0.1);
   border-radius: 10px;
   transition: 0.3s;
 }
